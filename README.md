@@ -42,14 +42,14 @@ DSH（DeepSeek Harness）插件：把官方置顶的会话汇总成侧边栏独�
 
 ```sh
 # Web 端
-dsh plugin --profile web add github:MingGH/dsh-pin-top#v2.2.0
+dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.3.0
 
 # 桌面端（macOS；Windows 换成 $env:LOCALAPPDATA\...\resources\runtime\cli\bin\dsh.cmd）
 "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" \
-  plugin --profile desktop add github:MingGH/dsh-pin-top#v2.2.0
+  plugin --profile desktop add github:xiaohaoxing/dsh-pin-top#v2.3.0
 ```
 
-或在「插件」页 →「添加插件」粘贴 `github:MingGH/dsh-pin-top#v2.2.0`：
+或在「插件」页 →「添加插件」粘贴 `github:xiaohaoxing/dsh-pin-top#v2.3.0`：
 
 ![添加插件](docs/screenshots/install-dialog.png)
 
@@ -95,6 +95,7 @@ _test/smoke.mjs       # 离线冒烟测试
 | 2.0 | macOS 式颜色标签，选色即置顶 |
 | 2.1 | 「无颜色」提到首位、整行可右键、Shift+F10 |
 | 2.2 | 标题栏三按钮：定位 / 全部收起 / 全部展开 |
+| 2.3 | 兼容 DSH 0.3：`engines.dsh` 放宽为 `^0.3.0-rc.2`（此前 `<0.3.0-0` 会拒装 0.3 全系列） |
 
 ## License
 

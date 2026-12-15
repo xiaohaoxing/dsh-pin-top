@@ -42,14 +42,14 @@ After picking a colour the row leading cell becomes a dot and the row is tinted 
 
 ```sh
 # Web
-dsh plugin --profile web add github:MingGH/dsh-pin-top#v2.2.0
+dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.3.0
 
 # Desktop (macOS; on Windows use %LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd)
 "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" \
-  plugin --profile desktop add github:MingGH/dsh-pin-top#v2.2.0
+  plugin --profile desktop add github:xiaohaoxing/dsh-pin-top#v2.3.0
 ```
 
-Or open **Plugins** → **Add plugin** and paste `github:MingGH/dsh-pin-top#v2.2.0`:
+Or open **Plugins** → **Add plugin** and paste `github:xiaohaoxing/dsh-pin-top#v2.3.0`:
 
 ![The Add plugin dialog](docs/screenshots/install-dialog.png)
 
@@ -95,6 +95,7 @@ Appearance is driven by `TUNING` at the top of `client.js` (row height, spacing,
 | 2.0 | macOS-style colour labels; picking a colour pins the session |
 | 2.1 | "No colour" moved first, whole-row right-click, Shift+F10 |
 | 2.2 | Three header buttons: locate / collapse all / expand all |
+| 2.3 | DSH 0.3 support: `engines.dsh` widened to `^0.3.0-rc.2` (the old `<0.3.0-0` refused every 0.3 release) |
 
 ## License
 

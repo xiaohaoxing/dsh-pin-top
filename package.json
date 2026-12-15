@@ -1,18 +1,18 @@
 {
   "name": "dsh-pin-top",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "license": "MIT",
   "type": "module",
   "description": "Sidebar enhancements for DeepSeek Harness: pinned conversations, macOS-style colour labels, and collapse/expand-all for the workspace groups.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MingGH/dsh-pin-top.git"
+    "url": "git+https://github.com/xiaohaoxing/dsh-pin-top.git"
   },
-  "homepage": "https://github.com/MingGH/dsh-pin-top#readme",
-  "bugs": "https://github.com/MingGH/dsh-pin-top/issues",
+  "homepage": "https://github.com/xiaohaoxing/dsh-pin-top#readme",
+  "bugs": "https://github.com/xiaohaoxing/dsh-pin-top/issues",
   "engines": {
-    "dsh": ">=0.2.0-rc.2 <0.3.0-0"
+    "dsh": "^0.3.0-rc.2"
   },
   "exports": {
     ".": "./index.js",
