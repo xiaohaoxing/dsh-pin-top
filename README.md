@@ -57,14 +57,14 @@ DSH 的插件装在 **profile** 里，而**不同的启动方式读不同的 pro
 
 ```sh
 # Web 端（dsh --profile web / 浏览器访问）
-dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.5.0
+dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.6.0
 
 # 桌面端（macOS；Windows 换成 $env:LOCALAPPDATA\...\resources\runtime\cli\bin\dsh.cmd）
 "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" \
-  plugin --profile desktop add github:xiaohaoxing/dsh-pin-top#v2.5.0
+  plugin --profile desktop add github:xiaohaoxing/dsh-pin-top#v2.6.0
 ```
 
-或在「插件」页 →「添加插件」粘贴 `github:xiaohaoxing/dsh-pin-top#v2.5.0`：
+或在「插件」页 →「添加插件」粘贴 `github:xiaohaoxing/dsh-pin-top#v2.6.0`：
 
 ![添加插件](docs/screenshots/install-dialog.png)
 
@@ -155,6 +155,7 @@ _test/smoke.mjs       # 离线冒烟测试
 | 2.3 | 兼容 DSH 0.3：`engines.dsh` 放宽为 `^0.3.0-rc.2`（此前 `<0.3.0-0` 会拒装 0.3 全系列） |
 | 2.4 | 文档：写明 desktop / web 两个 profile 的区别，以及 `add` 只装包不启用 |
 | 2.5 | 文档：标注上游来源与维护关系，分清问题该提给上游还是本仓库 |
+| 2.6 | 修复 DSH 0.3.0-rc.x 上颜色标签一律 403（改用 `admit` + `connection.authentication`，兼容旧 `requestRejection`） |
 
 ## License
 
