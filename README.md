@@ -57,14 +57,14 @@ DSH 的插件装在 **profile** 里，而**不同的启动方式读不同的 pro
 
 ```sh
 # Web 端（dsh --profile web / 浏览器访问）
-dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.4.0
+dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.5.0
 
 # 桌面端（macOS；Windows 换成 $env:LOCALAPPDATA\...\resources\runtime\cli\bin\dsh.cmd）
 "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" \
-  plugin --profile desktop add github:xiaohaoxing/dsh-pin-top#v2.4.0
+  plugin --profile desktop add github:xiaohaoxing/dsh-pin-top#v2.5.0
 ```
 
-或在「插件」页 →「添加插件」粘贴 `github:xiaohaoxing/dsh-pin-top#v2.4.0`：
+或在「插件」页 →「添加插件」粘贴 `github:xiaohaoxing/dsh-pin-top#v2.5.0`：
 
 ![添加插件](docs/screenshots/install-dialog.png)
 

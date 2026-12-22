@@ -58,14 +58,14 @@ If you use both, install twice — once per profile. A single install does not c
 
 ```sh
 # Web (dsh --profile web / the Web UI in a browser)
-dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.4.0
+dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.5.0
 
 # Desktop (macOS; on Windows use %LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd)
 "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" \
-  plugin --profile desktop add github:xiaohaoxing/dsh-pin-top#v2.4.0
+  plugin --profile desktop add github:xiaohaoxing/dsh-pin-top#v2.5.0
 ```
 
-Or open **Plugins** → **Add plugin** and paste `github:xiaohaoxing/dsh-pin-top#v2.4.0`:
+Or open **Plugins** → **Add plugin** and paste `github:xiaohaoxing/dsh-pin-top#v2.5.0`:
 
 ![The Add plugin dialog](docs/screenshots/install-dialog.png)
 
