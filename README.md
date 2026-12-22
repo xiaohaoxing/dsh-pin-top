@@ -1,8 +1,8 @@
 # dsh-pin-top
 
 > Forked from [MingGH/dsh-pin-top](https://github.com/MingGH/dsh-pin-top).
-> 本 fork 跟进当前 DSH 版本的兼容性（上游 `engines.dsh` 仍限制在 0.2.x，装不上 DSH 0.3），
-> 并补充安装说明。原始代码与设计归原作者所有，见 [LICENSE](LICENSE)。
+> 上游已停止更新，本仓库自 v2.3.0 起独立维护：跟进 DSH 版本兼容、修复问题、补充文档。
+> 原始代码与设计归原作者所有，见 [LICENSE](LICENSE)。
 
 [English](README.en.md) | 中文
 
@@ -140,8 +140,8 @@ _test/smoke.mjs       # 离线冒烟测试
 
 ## 反馈问题
 
-- **上游代码本身的问题** → [上游仓库 issues](https://github.com/MingGH/dsh-pin-top/issues)。
-- **本 fork 特有的问题**（如 DSH 0.3 兼容、安装说明）→ [本仓库 issues](https://github.com/xiaohaoxing/dsh-pin-top/issues)。
+本仓库独立维护，问题统一提到 [本仓库 issues](https://github.com/xiaohaoxing/dsh-pin-top/issues)。
+上游已停更，不再接收反馈。
 
 ## 变更记录
 
