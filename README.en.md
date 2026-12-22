@@ -40,8 +40,19 @@ After picking a colour the row leading cell becomes a dot and the row is tinted 
 
 ## Install
 
+### Pick the right profile first
+
+DSH installs plugins into a **profile**, and **different launch paths read different profiles**. A plugin installed into the wrong one reports no error, yet never shows up in the Plugins page and never takes effect.
+
+| How you start DSH | profile | Notes |
+| --- | --- | --- |
+| Open `DeepSeek Harness.app` (desktop) | `desktop` | The desktop app reads `~/.dsh/profiles/desktop` |
+| `dsh --profile web`, or the Web UI in a browser | `web` | Reads `~/.dsh/profiles/web` |
+
+If you use both, install twice — once per profile. A single install does not cover both.
+
 ```sh
-# Web
+# Web (dsh --profile web / the Web UI in a browser)
 dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.3.0
 
 # Desktop (macOS; on Windows use %LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd)
@@ -53,7 +64,44 @@ Or open **Plugins** → **Add plugin** and paste `github:xiaohaoxing/dsh-pin-top
 
 ![The Add plugin dialog](docs/screenshots/install-dialog.png)
 
-After a restart, confirm the `dsh-pin-top` switch is on in **Plugins**. `add` only installs the package; the switch is what lists it under `dsh.profile.bundles`.
+### `add` installs; it does not enable
+
+`add` only writes the package into the profile's `dependencies` and into `node_modules`. It does **not** add it to `dsh.profile.bundles`. The Plugins page renders from `bundles`, so until you add it there **the row does not appear at all** — there is no switch to flip.
+
+Two steps are required after installing:
+
+1. **Enable it**: restart DSH, then turn the `dsh-pin-top` switch on in **Plugins**.
+   The command-line equivalent (DSH must be closed):
+
+   ```sh
+   node -e '
+   const fs=require("fs");
+   const f=process.env.HOME+"/.dsh/profiles/web/package.json";   // use desktop for the desktop app
+   const p=JSON.parse(fs.readFileSync(f,"utf8"));
+   const b=p.dsh.profile.bundles;
+   if(b.indexOf("dsh-pin-top")===-1) b.push("dsh-pin-top");
+   fs.writeFileSync(f, JSON.stringify(p,null,2)+"\n");
+   console.log("bundles:", b.join(", "));
+   '
+   ```
+
+2. **Restart DSH.** Configuration is read at startup; editing it without a restart changes nothing, because the running instance keeps the configuration it loaded.
+
+### Confirm the install
+
+```sh
+# All three must be true before the install is real
+grep -c "dsh-pin-top" ~/.dsh/profiles/desktop/package.json   # expect 2 (dependencies + bundles)
+ls ~/.dsh/profiles/desktop/node_modules/dsh-pin-top          # directory exists
+```
+
+In the UI: the **◎ ⤓ ⤒** buttons appear at the right of the Workspace section header (that header row, not the top of the page). If it is installed but still invisible, check whether it loaded:
+
+```sh
+curl -s http://127.0.0.1:<current GUI port>/pin-top/labels -w "\nHTTP %{http_code}\n"
+```
+
+`403 forbidden` means loaded (expected; the connection fence rejects the unauthenticated request). `404` means not loaded — go back to the enable and restart steps.
 
 To update, `remove` the old version and `add` the new one; to uninstall, `remove dsh-pin-top`.
 For local development use `add file:<path to this repo>`, or `plugin_manager` `install_bundle` with the repository root as its target.

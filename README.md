@@ -40,8 +40,19 @@ DSH（DeepSeek Harness）插件：把官方置顶的会话汇总成侧边栏独�
 
 ## 安装
 
+### 先选对 profile
+
+DSH 的插件装在 **profile** 里，而**不同的启动方式读不同的 profile**。装错 profile 的表现是：命令没有报错，插件页却看不到这一项，插件也完全不生效。
+
+| 你的启动方式 | profile | 说明 |
+| --- | --- | --- |
+| 双击「DeepSeek Harness.app」（桌面端） | `desktop` | 桌面 App 读 `~/.dsh/profiles/desktop` |
+| `dsh --profile web`、或从浏览器访问 Web UI | `web` | 读 `~/.dsh/profiles/web` |
+
+两种都用就装两次 —— 两个 profile 各装一遍。不要指望一次安装同时覆盖两者。
+
 ```sh
-# Web 端
+# Web 端（dsh --profile web / 浏览器访问）
 dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.3.0
 
 # 桌面端（macOS；Windows 换成 $env:LOCALAPPDATA\...\resources\runtime\cli\bin\dsh.cmd）
@@ -53,7 +64,44 @@ dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.3.0
 
 ![添加插件](docs/screenshots/install-dialog.png)
 
-重启后到「插件」页确认 `dsh-pin-top` 开关已开（`add` 只装包，开关决定随组合加载）。
+### `add` 只装包，不会自动启用
+
+`add` 只把包写进 profile 的 `dependencies` 并装进 `node_modules`，**不会**加进 `dsh.profile.bundles`。插件页按 `bundles` 渲染，所以没加进去时**插件页连这一行都不会出现**，也就没有开关可点。
+
+装完必须做**两件事**：
+
+1. **启用**：重启 DSH，到「插件」页把 `dsh-pin-top` 开关打开。
+   命令行等价做法（DSH 必须已退出）：
+
+   ```sh
+   node -e '
+   const fs=require("fs");
+   const f=process.env.HOME+"/.dsh/profiles/web/package.json";   // 桌面端改成 desktop
+   const p=JSON.parse(fs.readFileSync(f,"utf8"));
+   const b=p.dsh.profile.bundles;
+   if(b.indexOf("dsh-pin-top")===-1) b.push("dsh-pin-top");
+   fs.writeFileSync(f, JSON.stringify(p,null,2)+"\n");
+   console.log("bundles:", b.join(", "));
+   '
+   ```
+
+2. **重启 DSH**。配置在启动时读取，改完不重启不会生效；即使改对了，运行中的实例仍在用旧配置。
+
+### 确认装好了
+
+```sh
+# 依赖、启用、落盘三处都在，才算真的装好
+grep -c "dsh-pin-top" ~/.dsh/profiles/desktop/package.json   # 期望 2（dependencies + bundles）
+ls ~/.dsh/profiles/desktop/node_modules/dsh-pin-top          # 目录存在
+```
+
+界面自检：侧边栏「工作区」那一行右侧出现 **◎ ⤓ ⤒** 三个图标（在标题栏那一行，不在页面最顶部）。若装了却看不到，先用路由确认插件是否加载：
+
+```sh
+curl -s http://127.0.0.1:<当前 GUI 端口>/pin-top/labels -w "\nHTTP %{http_code}\n"
+```
+
+`403 forbidden` = 已加载（正常，连接鉴权在拦）；`404` = 没加载，回到上面的启用与重启两步。
 
 更新 = `remove` 旧版再 `add` 新版本号；卸载 = `remove dsh-pin-top`。
 本地调试用 `add file:<仓库路径>`，或用 `plugin_manager` `install_bundle`（target = 仓库根目录）。
