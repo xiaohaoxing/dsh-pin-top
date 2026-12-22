@@ -1585,10 +1585,24 @@ const routes = [];
 let hostConnection = {
   requestRejection: (req) => (req.headers.cookie === 'ok' ? undefined : 401),
 };
+// The 0.3.0-rc.x fence: `admit()` reads `connection.authentication`, which the
+// plugin resolves through the registry rather than the connection proxy.
+let hostAuthentication = {
+  authenticate: (req) => (req.headers.cookie === 'ok' ? { peer: {} } : { rejection: 401 }),
+};
 const hostCtx = {
   inject: (names, callback) => {
     callback({
-      get: (name) => (name === 'connection' ? hostConnection : undefined),
+      get: (name) => {
+        if (name === 'connection') return hostConnection;
+        if (name === 'connection.authentication') return hostAuthentication;
+        return undefined;
+      },
+      // The handler reads the connection off the scoped Context, the same way
+      // the shipped services expose it.
+      get connection() {
+        return hostConnection;
+      },
       webServer: {
         register: (route) => {
           routes.push(route);

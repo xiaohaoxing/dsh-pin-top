@@ -15,7 +15,9 @@
  * Both routes go through the connection service's own request fence — the same
  * admission the shipped routes use (Host/Origin trust plus a live authenticated
  * peer) — so only the running GUI can read or write labels, and a fence that
- * throws fails closed instead of being mistaken for an admitted request.
+ * throws fails closed instead of being mistaken for an admitted request. The
+ * fence's method name differs across DSH releases; `admissionStatus` below
+ * accepts either shape, so one build serves both.
  * Storage is one JSON document under the user's DSH home, written through a temp
  * file + rename so a crash mid-write cannot truncate it.
  */
@@ -117,20 +119,64 @@ async function readBody(req) {
   return Buffer.concat(chunks).toString('utf8');
 }
 
+/**
+ * Ask the connection service to admit this request.
+ *
+ * Two shapes exist across DSH releases:
+ *   - `admit(request)` (0.3.0-rc.x): `{ rejection: 401 | 403 | 503 }` or `{ peer }`.
+ *   - `requestRejection(request)` (older releases): a status code, or nothing
+ *     when admitted.
+ *
+ * `admit()` reaches `this.authentication` internally, and on Cordis that
+ * sub-service cannot be read off the connection proxy (`cannot get property
+ * "connection.authentication" without inject`). It must be resolved from the
+ * registry instead, so the caller passes it in and `admit()` is reproduced here:
+ * trust policy first, then the first credential provider that answers.
+ *
+ * Returns the status to refuse with, 0 when admitted, or -1 when this build
+ * offers no usable fence.
+ */
+function admissionStatus(connection, authentication, request) {
+  if (typeof connection?.admit === 'function') {
+    if (authentication === undefined || authentication === null || typeof authentication.authenticate !== 'function') {
+      return -1;
+    }
+    if (typeof connection.isTrustedRequest === 'function' && connection.isTrustedRequest(request) !== true) return 403;
+    const admission = authentication.authenticate(request);
+    if (admission === null || typeof admission !== 'object') return 403;
+    if ('rejection' in admission) {
+      return typeof admission.rejection === 'number' ? admission.rejection : 403;
+    }
+    return 0;
+  }
+  if (typeof connection?.requestRejection === 'function') {
+    const rejection = connection.requestRejection(request);
+    if (rejection === undefined || rejection === null) return 0;
+    return typeof rejection === 'number' ? rejection : 403;
+  }
+  return -1;
+}
+
 /** Serve one request: admission, then GET or POST semantics. */
-async function handleRequest(req, res, connection) {
-  // No fence, no route: serving labels unguarded is worse than refusing them.
-  if (connection === undefined || connection === null || typeof connection.requestRejection !== 'function') {
+async function handleRequest(req, res, connection, authentication) {
+  // Let a throwing fence propagate: the server's own error path answers 500,
+  // which denies the write instead of admitting it.
+  let status;
+  try {
+    status = admissionStatus(connection, authentication, { headers: req.headers, method: req.method, url: req.url });
+  } catch (error) {
+    // A fence that cannot answer must not be mistaken for an admitted request.
+    throw error;
+  }
+  // No usable fence, no route: serving labels unguarded is worse than refusing them.
+  if (status === -1) {
     sendJson(res, 403, { ok: false, error: 'forbidden' });
     return;
   }
-  // Let a throwing fence propagate: the server's own error path answers 500,
-  // which denies the write instead of admitting it.
-  const rejection = connection.requestRejection({ headers: req.headers, method: req.method, url: req.url });
-  if (rejection !== undefined && rejection !== null) {
-    sendJson(res, rejection === 401 ? 401 : 403, {
+  if (status !== 0) {
+    sendJson(res, status === 401 ? 401 : status === 503 ? 503 : 403, {
       ok: false,
-      error: rejection === 401 ? 'unauthenticated' : 'forbidden',
+      error: status === 401 ? 'unauthenticated' : status === 503 ? 'unavailable' : 'forbidden',
     });
     return;
   }
@@ -195,8 +241,15 @@ export function apply(ctx) {
           // Return the promise: the server awaits the handler, so a rejection
           // reaches its own error path instead of becoming an unhandled one.
           handler: (req, res) => {
-            const connection = scoped.get('connection');
-            return handleRequest(req, res, connection).catch((error) => {
+            // Resolve the credential verifier from the registry: reading it off
+            // the connection proxy throws "without inject" on 0.3.0-rc.x.
+            let authentication;
+            try {
+              authentication = scoped.get('connection.authentication');
+            } catch {
+              authentication = undefined;
+            }
+            return handleRequest(req, res, scoped.connection, authentication).catch((error) => {
               console.error('[pin-top] label route failed:', error);
               if (!res.headersSent) sendJson(res, 500, { ok: false, error: 'internal' });
             });
