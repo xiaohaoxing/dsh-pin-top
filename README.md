@@ -1,5 +1,9 @@
 # dsh-pin-top
 
+> Forked from [MingGH/dsh-pin-top](https://github.com/MingGH/dsh-pin-top).
+> 本 fork 跟进当前 DSH 版本的兼容性（上游 `engines.dsh` 仍限制在 0.2.x，装不上 DSH 0.3），
+> 并补充安装说明。原始代码与设计归原作者所有，见 [LICENSE](LICENSE)。
+
 [English](README.en.md) | 中文
 
 DSH（DeepSeek Harness）插件：把官方置顶的会话汇总成侧边栏独立分区，再加 macOS 式颜色标签与工作区导航按钮。
@@ -134,6 +138,11 @@ _test/smoke.mjs       # 离线冒烟测试
 - 窄栏模式下小标题与控制行隐藏，置顶行只剩图标。
 - 词典只有 zh / en。
 
+## 反馈问题
+
+- **上游代码本身的问题** → [上游仓库 issues](https://github.com/MingGH/dsh-pin-top/issues)。
+- **本 fork 特有的问题**（如 DSH 0.3 兼容、安装说明）→ [本仓库 issues](https://github.com/xiaohaoxing/dsh-pin-top/issues)。
+
 ## 变更记录
 
 | 版本 | 变化 |
@@ -145,6 +154,7 @@ _test/smoke.mjs       # 离线冒烟测试
 | 2.2 | 标题栏三按钮：定位 / 全部收起 / 全部展开 |
 | 2.3 | 兼容 DSH 0.3：`engines.dsh` 放宽为 `^0.3.0-rc.2`（此前 `<0.3.0-0` 会拒装 0.3 全系列） |
 | 2.4 | 文档：写明 desktop / web 两个 profile 的区别，以及 `add` 只装包不启用 |
+| 2.5 | 文档：标注上游来源与维护关系，分清问题该提给上游还是本仓库 |
 
 ## License
 

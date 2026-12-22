@@ -1,5 +1,10 @@
 # dsh-pin-top
 
+> Forked from [MingGH/dsh-pin-top](https://github.com/MingGH/dsh-pin-top).
+> This fork keeps the plugin installable on current DSH releases (upstream
+> still restricts `engines.dsh` to 0.2.x) and adds install documentation.
+> Original code and design belong to the upstream author; see [LICENSE](LICENSE).
+
 A DeepSeek Harness (DSH) plugin: gathers the harness's own pinned sessions into a dedicated sidebar section, and adds macOS-style colour labels plus workspace navigation buttons.
 
 English | [中文](README.md)
@@ -134,6 +139,11 @@ Appearance is driven by `TUNING` at the top of `client.js` (row height, spacing,
 - In the collapsed rail the section label and control rows are hidden, leaving only icons per row.
 - Dictionaries cover zh and en only.
 
+## Getting help
+
+- **Problems in the upstream code itself** → [upstream issues](https://github.com/MingGH/dsh-pin-top/issues).
+- **Problems specific to this fork** (DSH 0.3 compatibility, install instructions) → [this repository's issues](https://github.com/xiaohaoxing/dsh-pin-top/issues).
+
 ## Changelog
 
 | Version | Change |
@@ -145,6 +155,7 @@ Appearance is driven by `TUNING` at the top of `client.js` (row height, spacing,
 | 2.2 | Three header buttons: locate / collapse all / expand all |
 | 2.3 | DSH 0.3 support: `engines.dsh` widened to `^0.3.0-rc.2` (the old `<0.3.0-0` refused every 0.3 release) |
 | 2.4 | Docs: the desktop / web profiles differ, and `add` installs without enabling |
+| 2.5 | Docs: credit the upstream project and split where issues belong |
 
 ## License
 
