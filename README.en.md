@@ -58,14 +58,14 @@ If you use both, install twice — once per profile. A single install does not c
 
 ```sh
 # Web (dsh --profile web / the Web UI in a browser)
-dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.6.0
+dsh plugin --profile web add github:xiaohaoxing/dsh-pin-top#v2.6.1
 
 # Desktop (macOS; on Windows use %LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd)
 "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" \
-  plugin --profile desktop add github:xiaohaoxing/dsh-pin-top#v2.6.0
+  plugin --profile desktop add github:xiaohaoxing/dsh-pin-top#v2.6.1
 ```
 
-Or open **Plugins** → **Add plugin** and paste `github:xiaohaoxing/dsh-pin-top#v2.6.0`:
+Or open **Plugins** → **Add plugin** and paste `github:xiaohaoxing/dsh-pin-top#v2.6.1`:
 
 ![The Add plugin dialog](docs/screenshots/install-dialog.png)
 
@@ -158,6 +158,7 @@ Upstream is no longer updated and no longer accepts reports.
 | 2.4 | Docs: the desktop / web profiles differ, and `add` installs without enabling |
 | 2.5 | Docs: credit the upstream project and split where issues belong |
 | 2.6 | Fix: colour labels were refused with 403 on DSH 0.3.0-rc.x (use `admit` + `connection.authentication`, keep the old `requestRejection` path) |
+| 2.6.1 | Docs: this repository is maintained independently; report issues here |
 
 ## License
 
